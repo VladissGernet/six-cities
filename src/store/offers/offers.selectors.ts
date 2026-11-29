@@ -4,6 +4,8 @@ import type { State } from '../../types/state';
 const getActiveMapMarkerId = (state: State) =>
   state[NameSpace.Offers].activeMapMarkerId;
 const getCity = (state: State) => state[NameSpace.Offers].city;
+const getTotalFavorites = (state: State) =>
+  state[NameSpace.Offers].totalFavorites;
 
 const getOffers = (state: State) => state[NameSpace.Offers].offers;
 const getGroupedOffers = (state: State) =>
@@ -23,4 +25,5 @@ export {
   getGroupedFavoriteOffers,
   getIsOffersDataLoading,
   getOffersErrorMessage,
+  getTotalFavorites,
 };

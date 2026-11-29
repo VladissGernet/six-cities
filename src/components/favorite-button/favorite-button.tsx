@@ -2,8 +2,14 @@ import cn from 'classnames';
 import { toast } from 'react-toastify';
 import { useState } from 'react';
 import { useAppDispatch } from '../../hooks/redux';
-import { favoriteAction, fetchOffersAction } from '../../store/api-actions';
 import { isApiError } from '../../services/api-error';
+
+// Store.
+import { favoriteAction } from '../../store/api-actions';
+import {
+  decreaseFavorites,
+  increaseFavorites,
+} from '../../store/offers/offers.slice';
 
 // Types.
 import type { MouseEventHandler } from 'react';
@@ -45,9 +51,15 @@ export default function FavoriteButton({
       setIsFavoriteButtonDisabled(true);
       await dispatch(favoriteAction(dispatchData)).unwrap();
       setIsBookmarkFavorite((prevValue) => !prevValue);
-      //TODO рабочее решение, попробовать оптимизировать и не использовать fetchOffersAction.
-      // Добавить мониторинг количества favorite offers в header.
-      await dispatch(fetchOffersAction());
+
+      // TODO, осталось исправить обновление offers, иначе, при переходе между страничками состояние
+      // не меняется.
+
+      if (isBookmarkFavorite) {
+        dispatch(decreaseFavorites());
+      } else {
+        dispatch(increaseFavorites());
+      }
     } catch (error: unknown) {
       if (isApiError(error)) {
         switch (error.kind) {

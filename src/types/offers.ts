@@ -52,6 +52,7 @@ type OffersStateType = {
 
   groupedOffers: GroupedOffers;
   groupedFavoriteOffers: GroupedOffersByCity[];
+  totalFavorites: number;
 
   selectedOfferCityRequestId: OfferId | null;
 };

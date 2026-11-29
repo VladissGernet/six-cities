@@ -2,7 +2,10 @@ import { createSlice } from '@reduxjs/toolkit';
 
 import { NameSpace } from '../../const';
 import { fetchSelectedOfferAction, fetchOffersAction } from '../api-actions';
+
+// Utils.
 import { filterFavoriteOffers, groupOffers } from '../../utils/offers';
+import { filterByProperty } from '../../utils/utils';
 
 // Types.
 import type { PayloadAction } from '@reduxjs/toolkit';
@@ -20,8 +23,8 @@ const initialState: OffersStateType = {
   offers: [],
   groupedOffers: {},
   groupedFavoriteOffers: [],
+  totalFavorites: 0,
   /* TODO, остановился здесь на добавлении:
-    1. Общего количества groupedFavoriteOffers;
     2. Рефакторинге groupedFavoriteOffers, чтобы
   state.groupedFavoriteOffers = filterFavoriteOffers(state.groupedOffers);
   выполнялся только при открытии странички Favorites.
@@ -43,6 +46,12 @@ const offers = createSlice({
     ) => {
       state.activeMapMarkerId = payload;
     },
+    increaseFavorites: (state) => {
+      state.totalFavorites = state.totalFavorites + 1;
+    },
+    decreaseFavorites: (state) => {
+      state.totalFavorites = state.totalFavorites - 1;
+    },
   },
   extraReducers(builder) {
     builder
@@ -55,6 +64,11 @@ const offers = createSlice({
         state.offers = payload;
         state.groupedOffers = groupOffers(payload);
         state.groupedFavoriteOffers = filterFavoriteOffers(state.groupedOffers);
+        state.totalFavorites = filterByProperty(
+          state.offers,
+          'isFavorite',
+          true,
+        ).length;
       })
       .addCase(fetchOffersAction.rejected, (state, { error }) => {
         state.isOffersDataLoading = false;
@@ -88,6 +102,13 @@ const offers = createSlice({
   },
 });
 
-const { changeCity, setActiveMapMaker } = offers.actions;
+const { changeCity, setActiveMapMaker, increaseFavorites, decreaseFavorites } =
+  offers.actions;
 
-export { offers, changeCity, setActiveMapMaker };
+export {
+  offers,
+  changeCity,
+  increaseFavorites,
+  decreaseFavorites,
+  setActiveMapMaker,
+};

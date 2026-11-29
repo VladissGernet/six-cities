@@ -4,11 +4,10 @@ import { Link } from 'react-router-dom';
 
 // Store.
 import { fetchOffersAction, logoutAction } from '../../store/api-actions';
-import { getOffers } from '../../store/offers/offers.selectors';
+import { getTotalFavorites } from '../../store/offers/offers.selectors';
 import { getUserAccountData } from '../../store/user/user.selectors';
 
 // Other.
-import { filterByProperty } from '../../utils/utils';
 import { AppRoute } from '../../const';
 import { useAppDispatch, useAppSelector } from '../../hooks/redux';
 import type { MouseEventHandler } from 'react';
@@ -16,8 +15,8 @@ import styles from './header-logged-in.module.css';
 
 export default function HeaderLoggedIn(): JSX.Element {
   const userData = useAppSelector(getUserAccountData);
-  const offers = useAppSelector(getOffers);
-  const totalFavorites = filterByProperty(offers, 'isFavorite', true).length;
+  const totalFavorites = useAppSelector(getTotalFavorites);
+
   const [isSigningOut, setIsSigningOut] = useState<boolean>(false);
   const dispatch = useAppDispatch();
   const signOutStatus = isSigningOut ? 'Signing out…' : 'Sign out';
