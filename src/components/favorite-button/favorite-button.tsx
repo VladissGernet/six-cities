@@ -53,11 +53,6 @@ export default function FavoriteButton({
       await dispatch(favoriteAction(dispatchData)).unwrap();
       setIsBookmarkFavorite((prevValue) => !prevValue);
 
-      // TODO, осталось исправить обновление offers, иначе, при переходе между страничками состояние
-      // не меняется.
-      // Остановился на разборе 45 минуты, возможно что-то не так с лишней передачей в этот компонент пропсов
-      // а именно isFavorite, который лучше искать отдельно.
-
       if (isBookmarkFavorite) {
         dispatch(decreaseFavorites(offerId));
       } else {

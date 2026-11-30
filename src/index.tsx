@@ -12,11 +12,6 @@ const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement,
 );
 
-/* TODO
-  изучить Ducks (иногда «ducks-modular-redux»)
-  Проверить issues в DevTools, есть проблемы на странице login.
-*/
-
 store.dispatch(fetchOffersAction());
 store.dispatch(checkAuthAction());
 
