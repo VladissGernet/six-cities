@@ -28,7 +28,7 @@ const initialState: OffersStateType = {
   offersErrorMessage: null,
   offers: [],
   groupedOffers: {},
-  groupedFavoriteOffers: [],
+  groupedFavoriteOffers: {},
   totalFavorites: 0,
   /* TODO, остановился здесь на добавлении:
     2. Рефакторинге groupedFavoriteOffers, чтобы
@@ -66,10 +66,10 @@ const offers = createSlice({
       ) as Offer;
       offer.isFavorite = true;
 
-      const favoriteGroup = groupedFavoriteOffers.find(
-        ({ city }) => currentCity === city,
-      );
-      console.log(current(groupedFavoriteOffers));
+      // const favoriteGroup = groupedFavoriteOffers.find(
+      //   ({ city }) => currentCity === city,
+      // );
+      // console.log(current(favoriteGroup));
 
       // if (favoriteGroup) {
 

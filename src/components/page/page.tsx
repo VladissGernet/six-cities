@@ -6,7 +6,7 @@ import { AppRoute } from '../../const';
 import { isNotFoundParams, makeBasePath } from '../../utils/utils';
 import { useAppSelector } from '../../hooks/redux';
 
-import { getGroupedFavoriteOffers } from '../../store/offers/offers.selectors';
+import { getTotalFavorites } from '../../store/offers/offers.selectors';
 
 import styles from './page.module.css';
 
@@ -25,11 +25,8 @@ export default function Page({ children }: PropsWithChildren): JSX.Element {
   const isNotFound = isNotFoundParams(params);
   const basePath = makeBasePath(pathname);
 
-  const favoriteOffersByCity = useAppSelector(getGroupedFavoriteOffers);
-
   const isFavoritesPage = (AppRoute.Favorites as string) === basePath;
-  const hasFavorites = favoriteOffersByCity.length > 0;
-  const isFavoritesEmpty = hasFavorites !== null && !hasFavorites;
+  const isFavorites = Boolean(useAppSelector(getTotalFavorites));
 
   if (isNotFound) {
     return (
@@ -49,7 +46,7 @@ export default function Page({ children }: PropsWithChildren): JSX.Element {
   const pageClassName = cn(
     'page',
     pageClassNames[basePath],
-    isFavoritesPage && isFavoritesEmpty && 'page--favorites-empty',
+    isFavoritesPage && !isFavorites && 'page--favorites-empty',
     // Фикс sticky-footer на странице Favorites.
     styles['page--sticky-footer-fix'],
   );
