@@ -85,6 +85,7 @@ export default function FavoriteButton({
 
   const handleBookmarkClick: MouseEventHandler<HTMLButtonElement> = (evt) => {
     evt.preventDefault();
+    // TODO, Страница «Favorites» доступна только авторизованным пользователям. Если пользователь не авторизован, выполняется перенаправление на страницу «Login».
     postFavoriteStatus();
   };
 
