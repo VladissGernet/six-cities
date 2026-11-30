@@ -1,19 +1,18 @@
-import { createSlice, current } from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit';
 
 import { NameSpace } from '../../const';
 import { fetchSelectedOfferAction, fetchOffersAction } from '../api-actions';
 
 // Utils.
 import { filterFavoriteOffers, groupOffers } from '../../utils/offers';
-import { filterByProperty } from '../../utils/utils';
 
 // Types.
 import type { PayloadAction } from '@reduxjs/toolkit';
 import type {
   CityName,
+  FavoriteOffer,
   Offer,
   OfferId,
-  Offers,
   OffersStateType,
 } from '../../types/offers';
 import type { ActiveMapMarkerId } from '../../types/general';
@@ -27,15 +26,8 @@ const initialState: OffersStateType = {
   isOffersDataLoading: false,
   offersErrorMessage: null,
   offers: [],
+  favoriteOffers: [],
   groupedOffers: {},
-  groupedFavoriteOffers: {},
-  totalFavorites: 0,
-  /* TODO, остановился здесь на добавлении:
-    2. Рефакторинге groupedFavoriteOffers, чтобы
-  state.groupedFavoriteOffers = filterFavoriteOffers(state.groupedOffers);
-  выполнялся только при открытии странички Favorites.
-
-*/
   selectedOfferCityRequestId: null,
 };
 
@@ -56,39 +48,17 @@ const offers = createSlice({
       state,
       { payload: offerId }: PayloadAction<OfferId>,
     ) => {
-      const { city: currentCity, groupedFavoriteOffers, groupedOffers } = state;
-      state.totalFavorites = state.totalFavorites + 1;
-
-      // Берем offer из данных. "as Offer" так как без offer не было
-      // рендера самого offer на странице. Ошибка невозможна.
-      const offer = (groupedOffers[currentCity] as Offers).find(
-        ({ id }) => id === offerId,
-      ) as Offer;
+      const offer = state.offers.find(({ id }) => id === offerId) as Offer;
       offer.isFavorite = true;
-
-      // const favoriteGroup = groupedFavoriteOffers.find(
-      //   ({ city }) => currentCity === city,
-      // );
-      // console.log(current(favoriteGroup));
-
-      // if (favoriteGroup) {
-
-      // }
-
-      // const groupedOffers = state.groupedOffers[currentCity];
-
-      // if (favoriteGroup) {
-      //   favoriteGroup.offerPlacesByCity.push(offer);
-      // } else {
-      //   offer.isFavorite = true;
-      //   state.groupedFavoriteOffers.push({
-      //     city: currentCity,
-      //     offerPlacesByCity: offer,
-      //   });
-      // }
+      state.favoriteOffers.push(offer as FavoriteOffer);
     },
-    decreaseFavorites: (state, { payload }: PayloadAction<OfferId>) => {
-      state.totalFavorites = state.totalFavorites - 1;
+    decreaseFavorites: (
+      state,
+      { payload: offerId }: PayloadAction<OfferId>,
+    ) => {
+      state.favoriteOffers = state.favoriteOffers.filter(
+        ({ id }) => id !== offerId,
+      );
     },
   },
   extraReducers(builder) {
@@ -101,12 +71,7 @@ const offers = createSlice({
         state.isOffersDataLoading = false;
         state.offers = payload;
         state.groupedOffers = groupOffers(payload);
-        state.groupedFavoriteOffers = filterFavoriteOffers(state.groupedOffers);
-        state.totalFavorites = filterByProperty(
-          state.offers,
-          'isFavorite',
-          true,
-        ).length;
+        state.favoriteOffers = filterFavoriteOffers(payload);
       })
       .addCase(fetchOffersAction.rejected, (state, { error }) => {
         state.isOffersDataLoading = false;

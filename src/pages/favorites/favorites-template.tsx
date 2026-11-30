@@ -7,7 +7,7 @@ import Container from '../../components/container/container';
 
 import type { PropsWithChildren } from 'react';
 
-import { getGroupedFavoriteOffers } from '../../store/offers/offers.selectors';
+import { getFavoriteOffers } from '../../store/offers/offers.selectors';
 
 // Styles.
 import styles from './favorites.module.css';
@@ -15,20 +15,20 @@ import styles from './favorites.module.css';
 export default function FavoritesTemplate({
   children,
 }: PropsWithChildren): JSX.Element {
-  const favoriteOffersByCity = useAppSelector(getGroupedFavoriteOffers);
-  const hasFavorites = favoriteOffersByCity.length > 0;
+  const isFavorites = Boolean(useAppSelector(getFavoriteOffers).length);
+
   const mainContainerClassName = cn(
     'page__favorites-container',
     // Исправление sticky-footer.
-    hasFavorites && styles['page__favorites-container'],
+    isFavorites && styles['page__favorites-container'],
     'container',
   );
   const favoritesClassName = cn(
     'favorites',
-    !hasFavorites && 'favorites--empty',
+    !isFavorites && 'favorites--empty',
 
     // Исправление sticky-footer.
-    hasFavorites && styles['favorites'],
+    isFavorites && styles['favorites'],
   );
 
   return (

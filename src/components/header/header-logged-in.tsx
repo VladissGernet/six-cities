@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 
 // Store.
 import { fetchOffersAction, logoutAction } from '../../store/api-actions';
-import { getTotalFavorites } from '../../store/offers/offers.selectors';
+import { getFavoriteOffers } from '../../store/offers/offers.selectors';
 import { getUserAccountData } from '../../store/user/user.selectors';
 
 // Other.
@@ -15,7 +15,7 @@ import styles from './header-logged-in.module.css';
 
 export default function HeaderLoggedIn(): JSX.Element {
   const userData = useAppSelector(getUserAccountData);
-  const totalFavorites = useAppSelector(getTotalFavorites);
+  const favoriteOffers = useAppSelector(getFavoriteOffers);
 
   const [isSigningOut, setIsSigningOut] = useState<boolean>(false);
   const dispatch = useAppDispatch();
@@ -61,7 +61,9 @@ export default function HeaderLoggedIn(): JSX.Element {
           <span className="header__user-name user__name">
             {userData?.email}
           </span>
-          <span className="header__favorite-count">{totalFavorites}</span>
+          <span className="header__favorite-count">
+            {favoriteOffers.length}
+          </span>
         </Link>
       </li>
       <li className="header__nav-item">

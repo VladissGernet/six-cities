@@ -42,6 +42,12 @@ type Offer = {
 
 type Offers = Offer[];
 
+type FavoriteOffer = Omit<Offer, 'isFavorite'> & {
+  isFavorite: true;
+};
+
+type FavoriteOffers = FavoriteOffer[];
+
 type OffersStateType = {
   city: CityName;
   activeMapMarkerId: ActiveMapMarkerId;
@@ -49,10 +55,8 @@ type OffersStateType = {
   isOffersDataLoading: boolean;
   offersErrorMessage: ErrorMessage;
   offers: Offers;
-
+  favoriteOffers: FavoriteOffers;
   groupedOffers: GroupedOffers;
-  groupedFavoriteOffers: GroupedOffers;
-  totalFavorites: number;
 
   selectedOfferCityRequestId: OfferId | null;
 };
@@ -84,4 +88,6 @@ export type {
   CityName,
   MapWithLayer,
   DispatchFavoriteData,
+  FavoriteOffers,
+  FavoriteOffer,
 };

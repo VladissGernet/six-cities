@@ -6,14 +6,13 @@ import FavoritesEmptyList from './favorites-empty-list';
 // Selectors.
 import { useAppSelector } from '../../hooks/redux';
 import {
-  getGroupedFavoriteOffers,
   getOffersErrorMessage,
+  getFavoriteOffers,
 } from '../../store/offers/offers.selectors';
 
 export default function Favorites(): JSX.Element {
   const offersErrorMessage = useAppSelector(getOffersErrorMessage);
-  const favoriteOffersByCity = useAppSelector(getGroupedFavoriteOffers);
-  const hasFavorites = favoriteOffersByCity.length > 0;
+  const isFavorites = Boolean(useAppSelector(getFavoriteOffers).length);
 
   if (offersErrorMessage) {
     return (
@@ -25,11 +24,7 @@ export default function Favorites(): JSX.Element {
 
   return (
     <FavoritesTemplate>
-      {hasFavorites ? (
-        <FavoritesFilledList favoriteOffersByCity={favoriteOffersByCity} />
-      ) : (
-        <FavoritesEmptyList />
-      )}
+      {isFavorites ? <FavoritesFilledList /> : <FavoritesEmptyList />}
     </FavoritesTemplate>
   );
 }

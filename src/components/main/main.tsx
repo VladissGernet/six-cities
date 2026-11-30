@@ -6,7 +6,7 @@ import { makeBasePath } from '../../utils/utils';
 import { AppRoute } from '../../const';
 import { useAppSelector } from '../../hooks/redux';
 
-import { getTotalFavorites } from '../../store/offers/offers.selectors';
+import { getFavoriteOffers } from '../../store/offers/offers.selectors';
 
 import styles from './main.module.css';
 
@@ -22,7 +22,7 @@ export default function Main({ children }: PropsWithChildren): JSX.Element {
   const basePath = makeBasePath(pathname);
 
   const isFavoritesPage = (AppRoute.Favorites as string) === basePath;
-  const isFavorites = Boolean(useAppSelector(getTotalFavorites));
+  const isFavorites = Boolean(useAppSelector(getFavoriteOffers).length);
 
   const mainClassName = cn(
     'page__main',
