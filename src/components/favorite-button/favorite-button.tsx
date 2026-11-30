@@ -1,7 +1,7 @@
 import cn from 'classnames';
 import { toast } from 'react-toastify';
 import { useState } from 'react';
-import { useAppDispatch } from '../../hooks/redux';
+import { useAppDispatch, useAppSelector } from '../../hooks/redux';
 import { isApiError } from '../../services/api-error';
 
 // Store.
@@ -10,6 +10,7 @@ import {
   decreaseFavorites,
   increaseFavorites,
 } from '../../store/offers/offers.slice';
+import { getIsFavoriteOffer } from '../../store/offers/offers.selectors';
 
 // Types.
 import type { MouseEventHandler } from 'react';
@@ -18,16 +19,16 @@ import type { DispatchFavoriteData, OfferId } from '../../types/offers';
 
 type FavoriteButtonTypes = ImageSizes & {
   rootClassName: string;
-  isFavorite: boolean;
   offerId: OfferId;
 };
 
 export default function FavoriteButton({
   rootClassName,
   imageSizes,
-  isFavorite,
   offerId,
 }: FavoriteButtonTypes): JSX.Element {
+  const isFavorite = useAppSelector(getIsFavoriteOffer(offerId));
+
   const [isBookmarkFavorite, setIsBookmarkFavorite] =
     useState<boolean>(isFavorite);
   const [isFavoriteButtonDisabled, setIsFavoriteButtonDisabled] =
@@ -58,9 +59,9 @@ export default function FavoriteButton({
       // а именно isFavorite, который лучше искать отдельно.
 
       if (isBookmarkFavorite) {
-        dispatch(decreaseFavorites());
+        dispatch(decreaseFavorites(offerId));
       } else {
-        dispatch(increaseFavorites());
+        dispatch(increaseFavorites(offerId));
       }
     } catch (error: unknown) {
       if (isApiError(error)) {

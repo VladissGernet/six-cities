@@ -1,4 +1,4 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, current } from '@reduxjs/toolkit';
 
 import { NameSpace } from '../../const';
 import { fetchSelectedOfferAction, fetchOffersAction } from '../api-actions';
@@ -9,7 +9,13 @@ import { filterByProperty } from '../../utils/utils';
 
 // Types.
 import type { PayloadAction } from '@reduxjs/toolkit';
-import type { CityName, OffersStateType } from '../../types/offers';
+import type {
+  CityName,
+  Offer,
+  OfferId,
+  Offers,
+  OffersStateType,
+} from '../../types/offers';
 import type { ActiveMapMarkerId } from '../../types/general';
 
 const INITIAL_STATE_CITY = 'Paris';
@@ -46,10 +52,42 @@ const offers = createSlice({
     ) => {
       state.activeMapMarkerId = payload;
     },
-    increaseFavorites: (state) => {
+    increaseFavorites: (
+      state,
+      { payload: offerId }: PayloadAction<OfferId>,
+    ) => {
+      const { city: currentCity, groupedFavoriteOffers, groupedOffers } = state;
       state.totalFavorites = state.totalFavorites + 1;
+
+      // Берем offer из данных. "as Offer" так как без offer не было
+      // рендера самого offer на странице. Ошибка невозможна.
+      const offer = (groupedOffers[currentCity] as Offers).find(
+        ({ id }) => id === offerId,
+      ) as Offer;
+      offer.isFavorite = true;
+
+      const favoriteGroup = groupedFavoriteOffers.find(
+        ({ city }) => currentCity === city,
+      );
+      console.log(current(groupedFavoriteOffers));
+
+      // if (favoriteGroup) {
+
+      // }
+
+      // const groupedOffers = state.groupedOffers[currentCity];
+
+      // if (favoriteGroup) {
+      //   favoriteGroup.offerPlacesByCity.push(offer);
+      // } else {
+      //   offer.isFavorite = true;
+      //   state.groupedFavoriteOffers.push({
+      //     city: currentCity,
+      //     offerPlacesByCity: offer,
+      //   });
+      // }
     },
-    decreaseFavorites: (state) => {
+    decreaseFavorites: (state, { payload }: PayloadAction<OfferId>) => {
       state.totalFavorites = state.totalFavorites - 1;
     },
   },

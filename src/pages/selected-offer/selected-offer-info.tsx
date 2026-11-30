@@ -31,18 +31,13 @@ function OfferMark({ isPremium }: OfferMarkProps): JSX.Element | null {
   ) : null;
 }
 
-function OfferName({
-  title,
-  isFavorite,
-  id,
-}: OfferNameProps): JSX.Element | null {
+function OfferName({ title, id }: OfferNameProps): JSX.Element | null {
   return (
     <div className="offer__name-wrapper">
       <h1 className="offer__name">{title}</h1>
       <FavoriteButton
         rootClassName="offer"
         imageSizes={BOOKMARK_BUTTON_SIZES}
-        isFavorite={isFavorite}
         offerId={id}
       />
     </div>

@@ -28,16 +28,7 @@ export default function PlaceCard({
   parentName,
   imageSizes,
 }: PlaceCardProps): JSX.Element {
-  const {
-    isPremium,
-    previewImage,
-    price,
-    rating,
-    title,
-    type,
-    id,
-    isFavorite,
-  } = offer;
+  const { isPremium, previewImage, price, rating, title, type, id } = offer;
   const dispatch = useAppDispatch();
 
   const handleMouseEnter: MouseEventHandler<HTMLElement> = () =>
@@ -80,7 +71,6 @@ export default function PlaceCard({
           <FavoriteButton
             rootClassName="place-card"
             imageSizes={BOOKMARK_BUTTON_SIZES}
-            isFavorite={isFavorite}
             offerId={id}
           />
         </div>
