@@ -3,6 +3,7 @@ import { toast } from 'react-toastify';
 import { useState } from 'react';
 import { useAppDispatch, useAppSelector } from '../../hooks/redux';
 import { isApiError } from '../../services/api-error';
+import { AppRoute, AuthenticationStatus } from '../../const';
 
 // Store.
 import { favoriteAction } from '../../store/api-actions';
@@ -11,6 +12,8 @@ import {
   increaseFavorites,
 } from '../../store/offers/offers.slice';
 import { getIsFavoriteOffer } from '../../store/offers/offers.selectors';
+import { getAuthenticationStatus } from '../../store/user/user.selectors';
+import { redirectToRoute } from '../../store/action';
 
 // Types.
 import type { MouseEventHandler } from 'react';
@@ -27,6 +30,7 @@ export default function FavoriteButton({
   imageSizes,
   offerId,
 }: FavoriteButtonTypes): JSX.Element {
+  const authenticationStatus = useAppSelector(getAuthenticationStatus);
   const isFavorite = useAppSelector(getIsFavoriteOffer(offerId));
 
   const [isBookmarkFavorite, setIsBookmarkFavorite] =
@@ -85,7 +89,11 @@ export default function FavoriteButton({
 
   const handleBookmarkClick: MouseEventHandler<HTMLButtonElement> = (evt) => {
     evt.preventDefault();
-    // TODO, Страница «Favorites» доступна только авторизованным пользователям. Если пользователь не авторизован, выполняется перенаправление на страницу «Login».
+    if (authenticationStatus === AuthenticationStatus.NoAuth) {
+      dispatch(redirectToRoute(AppRoute.Login));
+      return;
+    }
+
     postFavoriteStatus();
   };
 
