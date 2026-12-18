@@ -4,23 +4,28 @@ import { NameSpace } from '../../const';
 import type { State } from '../../types/state';
 import type { OfferId } from '../../types/offers';
 
-const getActiveMapMarkerId = (state: State) =>
-  state[NameSpace.Offers].activeMapMarkerId;
-const getCity = (state: State) => state[NameSpace.Offers].city;
-const getIsFavoriteOffer = (offerId: OfferId) => (state: State) => {
-  const { offers } = state[NameSpace.Offers];
-  const isFavorite = offers.find(({ id }) => id === offerId)?.isFavorite;
-  return isFavorite || false;
-};
+const getActiveMapMarkerId = (
+  state: Pick<State, NameSpace.Offers>,
+): OfferId | null => state[NameSpace.Offers].activeMapMarkerId;
 
-const getOffers = (state: State) => state[NameSpace.Offers].offers;
-const getFavoriteOffers = (state: State) =>
+const getCity = (state: Pick<State, NameSpace.Offers>) =>
+  state[NameSpace.Offers].city;
+const getIsFavoriteOffer =
+  (offerId: OfferId) => (state: Pick<State, NameSpace.Offers>) => {
+    const { offers } = state[NameSpace.Offers];
+    const isFavorite = offers.find(({ id }) => id === offerId)?.isFavorite;
+    return isFavorite || false;
+  };
+
+const getOffers = (state: Pick<State, NameSpace.Offers>) =>
+  state[NameSpace.Offers].offers;
+const getFavoriteOffers = (state: Pick<State, NameSpace.Offers>) =>
   state[NameSpace.Offers].favoriteOffers;
-const getGroupedOffers = (state: State) =>
+const getGroupedOffers = (state: Pick<State, NameSpace.Offers>) =>
   state[NameSpace.Offers].groupedOffers;
-const getIsOffersDataLoading = (state: State) =>
+const getIsOffersDataLoading = (state: Pick<State, NameSpace.Offers>) =>
   state[NameSpace.Offers].isOffersDataLoading;
-const getOffersErrorMessage = (state: State) =>
+const getOffersErrorMessage = (state: Pick<State, NameSpace.Offers>) =>
   state[NameSpace.Offers].offersErrorMessage;
 
 export {
