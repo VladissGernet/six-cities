@@ -41,7 +41,7 @@ describe('Offers selectors', () => {
     expect(result).toBe(isOffersDataLoading);
   });
 
-  it('should return null error message', () => {
+  it('should return null in error message', () => {
     const { offersErrorMessage } = state[NameSpace.Offers];
     const result = getOffersErrorMessage(state);
     expect(result).toBe(offersErrorMessage);

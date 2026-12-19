@@ -19,7 +19,7 @@ describe('Selected offer selectors', () => {
     },
   };
 
-  it('should return error message', () => {
+  it('should return null in error message', () => {
     const { selectedOfferErrorMessage } = state[NameSpace.SelectedOffer];
     const result = getSelectedOfferErrorMessage(state);
     expect(result).toBe(selectedOfferErrorMessage);
@@ -48,7 +48,7 @@ describe('Selected offer nearby selectors', () => {
     expect(result).toBe(isNearbyLoading);
   });
 
-  it('should return error message', () => {
+  it('should return null in error message', () => {
     const { nearbyErrorMessage } = state[NameSpace.SelectedOfferNearby];
     const result = getNearbyErrorMessage(state);
     expect(result).toBe(nearbyErrorMessage);
@@ -71,7 +71,7 @@ describe('Selected offer comments selectors', () => {
     expect(result).toBe(isCommentsLoading);
   });
 
-  it('should return error message', () => {
+  it('should return null in error message', () => {
     const { commentsErrorMessage } = state[NameSpace.SelectedOfferComments];
     const result = getCommentsErrorMessage(state);
     expect(result).toBe(commentsErrorMessage);
