@@ -5,8 +5,11 @@ import {
   getIsOffersDataLoading,
   getOffersErrorMessage,
 } from './offers.selectors';
+import { makeFakeOffers } from '../../utils/mock';
 
 import type { State } from '../../types/state';
+
+const COUNT_OF_FAKE_OFFERS = 10;
 
 describe('Offers selectors', () => {
   const state: Pick<State, NameSpace.Offers> = {
@@ -16,7 +19,7 @@ describe('Offers selectors', () => {
 
       isOffersDataLoading: false,
       offersErrorMessage: null,
-      offers: [],
+      offers: makeFakeOffers(COUNT_OF_FAKE_OFFERS),
       favoriteOffers: [],
       groupedOffers: {},
       selectedOfferCityRequestId: null,

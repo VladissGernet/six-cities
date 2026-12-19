@@ -1,8 +1,8 @@
 import { datatype, lorem, helpers, image, name, date } from 'faker';
 
-import type { Offer, CityName, OfferType } from '../types/offers';
+import type { Offer, CityName, OfferType, Offers } from '../types/offers';
 import { CITY_NAMES, OFFER_TYPES } from '../const';
-import type { UserComment } from '../types/user-data';
+import type { Comments, UserComment } from '../types/user-data';
 import type { SelectedOffer } from '../types/selected-offer';
 import type { RatingValue } from '../types/general';
 
@@ -73,6 +73,9 @@ const makeFakeOffer = (): Offer => {
   };
 };
 
+const makeFakeOffers = (count: number): Offers =>
+  Array.from({ length: count }, () => makeFakeOffer());
+
 const makeFakeSelectedOffer = (): SelectedOffer => {
   const cityName: CityName = helpers.randomize([...CITY_NAMES]);
   const cityLocation = CITY_LOCATIONS[cityName];
@@ -123,4 +126,13 @@ const makeFakeComment = (): UserComment => {
   };
 };
 
-export { makeFakeOffer, makeFakeSelectedOffer, makeFakeComment };
+const makeFakeComments = (count: number): Comments =>
+  Array.from({ length: count }, () => makeFakeComment());
+
+export {
+  makeFakeOffer,
+  makeFakeSelectedOffer,
+  makeFakeComment,
+  makeFakeOffers,
+  makeFakeComments,
+};
