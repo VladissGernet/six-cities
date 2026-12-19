@@ -10,7 +10,7 @@ import { useAppSelector } from '../../hooks/redux';
 import {
   getIsNearbyLoading,
   getNearbyErrorMessage,
-  getNearOffers,
+  getNearbyOffers,
 } from '../../store/selected-offer/selected-offer.selectors';
 
 // Const.
@@ -20,7 +20,7 @@ import { MAX_SELECTED_OFFER_PLACES } from '../../const';
 import styles from './selected-offer.module.css';
 
 export default function OfferPlaces(): JSX.Element | null {
-  const nearOffers = useAppSelector(getNearOffers);
+  const nearOffers = useAppSelector(getNearbyOffers);
   const isNearbyLoading = useAppSelector(getIsNearbyLoading);
   const nearbyErrorMessage = useAppSelector(getNearbyErrorMessage);
 

@@ -10,7 +10,7 @@ const getIsSelectedOfferLoading = (
   state: Pick<State, NameSpace.SelectedOffer>,
 ) => state[NameSpace.SelectedOffer].isSelectedOfferLoading;
 
-const getNearOffers = (state: Pick<State, NameSpace.SelectedOfferNearby>) =>
+const getNearbyOffers = (state: Pick<State, NameSpace.SelectedOfferNearby>) =>
   state[NameSpace.SelectedOfferNearby].nearbyOffers;
 const getIsNearbyLoading = (
   state: Pick<State, NameSpace.SelectedOfferNearby>,
@@ -32,7 +32,7 @@ export {
   getSelectedOffer,
   getSelectedOfferErrorMessage,
   getIsSelectedOfferLoading,
-  getNearOffers,
+  getNearbyOffers,
   getComments,
   getIsNearbyLoading,
   getNearbyErrorMessage,

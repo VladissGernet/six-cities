@@ -8,7 +8,7 @@ import {
 
 import type { State } from '../../types/state';
 
-describe('Offers Selectors', () => {
+describe('Offers selectors', () => {
   const state: Pick<State, NameSpace.Offers> = {
     [NameSpace.Offers]: {
       city: 'Paris',

@@ -6,14 +6,14 @@ import OffersMap from '../../components/offers-map/offers-map';
 import { useAppSelector } from '../../hooks/redux';
 import {
   getSelectedOffer,
-  getNearOffers,
+  getNearbyOffers,
 } from '../../store/selected-offer/selected-offer.selectors';
 
 // Const.
 import { MAX_SELECTED_OFFER_PLACES } from '../../const';
 
 export default function OfferMap(): JSX.Element | null {
-  const nearOffers = useAppSelector(getNearOffers);
+  const nearOffers = useAppSelector(getNearbyOffers);
   const selectedOffer = useAppSelector(getSelectedOffer);
 
   if (!selectedOffer?.location) {

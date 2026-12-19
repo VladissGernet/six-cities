@@ -23,6 +23,7 @@ const getFavoriteOffers = (state: Pick<State, NameSpace.Offers>) =>
   state[NameSpace.Offers].favoriteOffers;
 const getGroupedOffers = (state: Pick<State, NameSpace.Offers>) =>
   state[NameSpace.Offers].groupedOffers;
+
 const getIsOffersDataLoading = (state: Pick<State, NameSpace.Offers>) =>
   state[NameSpace.Offers].isOffersDataLoading;
 const getOffersErrorMessage = (state: Pick<State, NameSpace.Offers>) =>
