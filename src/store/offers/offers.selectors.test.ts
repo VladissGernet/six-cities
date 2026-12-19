@@ -1,28 +1,40 @@
+import { datatype } from 'faker';
 import { NameSpace } from '../../const';
+
+// Selectors.
 import {
   getActiveMapMarkerId,
   getCity,
+  getFavoriteOffers,
+  getGroupedOffers,
   getIsOffersDataLoading,
   getOffers,
   getOffersErrorMessage,
 } from './offers.selectors';
-import { makeFakeOffers } from '../../utils/mock';
+
+// Utils.
+import { makeFakeCity, makeFakeOffers } from '../../utils/mock';
+import { filterFavoriteOffers, groupOffers } from '../../utils/offers';
 
 import type { State } from '../../types/state';
 
-const COUNT_OF_FAKE_OFFERS = 10;
+const COUNT_OF_FAKE_OFFERS = 3;
 
 describe('Offers selectors', () => {
+  const fakeOffers = makeFakeOffers(COUNT_OF_FAKE_OFFERS);
+  const fakeGroupedOffers = groupOffers(fakeOffers);
+  const fakeFavoriteOffers = filterFavoriteOffers(fakeOffers);
+
   const state: Pick<State, NameSpace.Offers> = {
     [NameSpace.Offers]: {
-      city: 'Paris',
-      activeMapMarkerId: '6af6f711-c28d-4121-82cd-e0b462a27f00',
+      city: makeFakeCity(),
+      activeMapMarkerId: datatype.uuid(),
 
-      isOffersDataLoading: false,
+      isOffersDataLoading: datatype.boolean(),
       offersErrorMessage: null,
-      offers: makeFakeOffers(COUNT_OF_FAKE_OFFERS),
-      favoriteOffers: [],
-      groupedOffers: {},
+      offers: fakeOffers,
+      favoriteOffers: fakeFavoriteOffers,
+      groupedOffers: fakeGroupedOffers,
       selectedOfferCityRequestId: null,
     },
   };
@@ -46,6 +58,20 @@ describe('Offers selectors', () => {
     const { offers } = state[NameSpace.Offers];
     const result = getOffers(state);
     expect(result).toEqual(offers);
+  });
+
+  // getGroupedOffers.
+  it('should return grouped offers', () => {
+    const { groupedOffers } = state[NameSpace.Offers];
+    const result = getGroupedOffers(state);
+    expect(result).toEqual(groupedOffers);
+  });
+
+  // getFavoriteOffers.
+  it('should return favorite offers', () => {
+    const { favoriteOffers } = state[NameSpace.Offers];
+    const result = getFavoriteOffers(state);
+    expect(result).toEqual(favoriteOffers);
   });
 
   // getIsOffersDataLoading.

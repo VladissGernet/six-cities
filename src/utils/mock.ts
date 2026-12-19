@@ -50,8 +50,10 @@ const GOODS = [
   'Wi-Fi',
 ];
 
+const makeFakeCity = (): CityName => helpers.randomize([...CITY_NAMES]);
+
 const makeFakeOffer = (): Offer => {
-  const cityName: CityName = helpers.randomize([...CITY_NAMES]);
+  const cityName = makeFakeCity();
   const cityLocation = CITY_LOCATIONS[cityName];
   const offerType: OfferType = helpers.randomize([...OFFER_TYPES]);
   const rating = datatype.number({ min: 1, max: 5 }) as RatingValue;
@@ -77,7 +79,7 @@ const makeFakeOffers = (count: number): Offers =>
   Array.from({ length: count }, () => makeFakeOffer());
 
 const makeFakeSelectedOffer = (): SelectedOffer => {
-  const cityName: CityName = helpers.randomize([...CITY_NAMES]);
+  const cityName = makeFakeCity();
   const cityLocation = CITY_LOCATIONS[cityName];
   const offerType: OfferType = helpers.randomize([...OFFER_TYPES]);
   const rating = datatype.number({ min: 1, max: 5 }) as RatingValue;
@@ -135,4 +137,5 @@ export {
   makeFakeComment,
   makeFakeOffers,
   makeFakeComments,
+  makeFakeCity,
 };

@@ -4,6 +4,9 @@ import type { FavoriteOffers } from '../types/offers';
 import type { GroupedOffers, Offers } from '../types/offers';
 import { filterByProperty } from './utils';
 
+// TODO, написать тесты для groupOffers
+// filterFavoriteOffers
+
 /**
  * Преобразует массив предложений в объект сгруппированных городов.
  * @param offers Массив всех предложений.
