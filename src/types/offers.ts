@@ -1,9 +1,12 @@
 import type { LayerGroup, Map } from 'leaflet';
-import { CITY_NAMES } from '../const';
-import type { ActiveMapMarkerId } from './general';
+import { CITY_NAMES, OFFER_TYPES } from '../const';
+import type { ActiveMapMarkerId, RatingValue } from './general';
 import type { ErrorMessage } from './state';
 
-type OfferType = 'apartment' | 'room' | 'house' | 'hotel';
+/**
+ * Зависит от константы { OFFER_TYPES } from '../const';
+ */
+type OfferType = (typeof OFFER_TYPES)[number];
 
 type OfferLocation = {
   latitude: number;
@@ -36,7 +39,7 @@ type Offer = {
   location: OfferLocation;
   isFavorite: boolean;
   isPremium: boolean;
-  rating: number;
+  rating: RatingValue;
   previewImage: string;
 };
 

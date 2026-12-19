@@ -42,6 +42,11 @@ const PlacesSortingValue = {
 } as const;
 
 /**
+ * Ещё создаёт тип { OfferType } from "./types/offers".
+ */
+const OFFER_TYPES = ['apartment', 'room', 'house', 'hotel'] as const;
+
+/**
  * Ещё создаёт тип { CityName } from "./types/offers".
  */
 const CITY_NAMES = [
@@ -69,4 +74,5 @@ export {
   RATING_VALUES,
   PlacesSortingValue,
   MAX_SELECTED_OFFER_PLACES,
+  OFFER_TYPES,
 };
