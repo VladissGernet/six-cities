@@ -7,7 +7,6 @@ import type { OfferId } from '../../types/offers';
 const getActiveMapMarkerId = (
   state: Pick<State, NameSpace.Offers>,
 ): OfferId | null => state[NameSpace.Offers].activeMapMarkerId;
-
 const getCity = (state: Pick<State, NameSpace.Offers>) =>
   state[NameSpace.Offers].city;
 const getIsFavoriteOffer =

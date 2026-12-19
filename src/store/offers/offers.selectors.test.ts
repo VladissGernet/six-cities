@@ -3,6 +3,7 @@ import {
   getActiveMapMarkerId,
   getCity,
   getIsOffersDataLoading,
+  getOffers,
   getOffersErrorMessage,
 } from './offers.selectors';
 import { makeFakeOffers } from '../../utils/mock';
@@ -26,24 +27,35 @@ describe('Offers selectors', () => {
     },
   };
 
-  it('should return selected city', () => {
-    const { city } = state[NameSpace.Offers];
-    const result = getCity(state);
-    expect(result).toBe(city);
-  });
-
+  // getActiveMapMarkerId.
   it('should return active map marker id', () => {
     const { activeMapMarkerId } = state[NameSpace.Offers];
     const result = getActiveMapMarkerId(state);
     expect(result).toBe(activeMapMarkerId);
   });
 
+  // getCity.
+  it('should return selected city', () => {
+    const { city } = state[NameSpace.Offers];
+    const result = getCity(state);
+    expect(result).toBe(city);
+  });
+
+  // getOffers.
+  it('should return offers', () => {
+    const { offers } = state[NameSpace.Offers];
+    const result = getOffers(state);
+    expect(result).toEqual(offers);
+  });
+
+  // getIsOffersDataLoading.
   it('should return offers data loading status', () => {
     const { isOffersDataLoading } = state[NameSpace.Offers];
     const result = getIsOffersDataLoading(state);
     expect(result).toBe(isOffersDataLoading);
   });
 
+  // getOffersErrorMessage.
   it('should return null in error message', () => {
     const { offersErrorMessage } = state[NameSpace.Offers];
     const result = getOffersErrorMessage(state);
