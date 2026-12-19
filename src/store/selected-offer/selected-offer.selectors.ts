@@ -1,26 +1,32 @@
 import { NameSpace } from '../../const';
 import type { State } from '../../types/state';
 
-const getSelectedOffer = (state: State) =>
+const getSelectedOffer = (state: Pick<State, NameSpace.SelectedOffer>) =>
   state[NameSpace.SelectedOffer].selectedOffer;
-const getSelectedOfferErrorMessage = (state: State) =>
-  state[NameSpace.SelectedOffer].selectedOfferErrorMessage;
-const getIsSelectedOfferLoading = (state: State) =>
-  state[NameSpace.SelectedOffer].isSelectedOfferLoading;
+const getSelectedOfferErrorMessage = (
+  state: Pick<State, NameSpace.SelectedOffer>,
+) => state[NameSpace.SelectedOffer].selectedOfferErrorMessage;
+const getIsSelectedOfferLoading = (
+  state: Pick<State, NameSpace.SelectedOffer>,
+) => state[NameSpace.SelectedOffer].isSelectedOfferLoading;
 
-const getNearOffers = (state: State) =>
+const getNearOffers = (state: Pick<State, NameSpace.SelectedOfferNearby>) =>
   state[NameSpace.SelectedOfferNearby].nearbyOffers;
-const getIsNearbyLoading = (state: State) =>
-  state[NameSpace.SelectedOfferNearby].isNearbyLoading;
-const getNearbyErrorMessage = (state: State) =>
-  state[NameSpace.SelectedOfferNearby].nearbyErrorMessage;
+const getIsNearbyLoading = (
+  state: Pick<State, NameSpace.SelectedOfferNearby>,
+) => state[NameSpace.SelectedOfferNearby].isNearbyLoading;
+const getNearbyErrorMessage = (
+  state: Pick<State, NameSpace.SelectedOfferNearby>,
+) => state[NameSpace.SelectedOfferNearby].nearbyErrorMessage;
 
-const getComments = (state: State) =>
+const getComments = (state: Pick<State, NameSpace.SelectedOfferComments>) =>
   state[NameSpace.SelectedOfferComments].comments;
-const getIsCommentsLoading = (state: State) =>
-  state[NameSpace.SelectedOfferComments].isCommentsLoading;
-const getCommentsErrorMessage = (state: State) =>
-  state[NameSpace.SelectedOfferComments].commentsErrorMessage;
+const getIsCommentsLoading = (
+  state: Pick<State, NameSpace.SelectedOfferComments>,
+) => state[NameSpace.SelectedOfferComments].isCommentsLoading;
+const getCommentsErrorMessage = (
+  state: Pick<State, NameSpace.SelectedOfferComments>,
+) => state[NameSpace.SelectedOfferComments].commentsErrorMessage;
 
 export {
   getSelectedOffer,
