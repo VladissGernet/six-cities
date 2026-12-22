@@ -1,3 +1,5 @@
+const INITIAL_STATE_CITY = 'Paris';
+
 enum AppRoute {
   Root = '/',
   Favorites = '/favorites',
@@ -75,4 +77,5 @@ export {
   PlacesSortingValue,
   MAX_SELECTED_OFFER_PLACES,
   OFFER_TYPES,
+  INITIAL_STATE_CITY,
 };

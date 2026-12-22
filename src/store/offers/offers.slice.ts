@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { NameSpace } from '../../const';
+import { INITIAL_STATE_CITY, NameSpace } from '../../const';
 import { fetchSelectedOfferAction, fetchOffersAction } from '../api-actions';
 
 // Utils.
@@ -16,8 +16,6 @@ import type {
   OffersStateType,
 } from '../../types/offers';
 import type { ActiveMapMarkerId } from '../../types/general';
-
-const INITIAL_STATE_CITY = 'Paris';
 
 const initialState: OffersStateType = {
   city: INITIAL_STATE_CITY,
