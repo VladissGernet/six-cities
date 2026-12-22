@@ -64,7 +64,7 @@ const MOCK_OFFERS: Offers = [
       longitude: 2.342499,
       zoom: 16,
     },
-    isFavorite: false,
+    isFavorite: true,
     isPremium: true,
     rating: 1.6,
   },
@@ -133,7 +133,7 @@ const MOCK_OFFERS: Offers = [
       longitude: 4.3376969999999995,
       zoom: 16,
     },
-    isFavorite: false,
+    isFavorite: true,
     isPremium: false,
     rating: 4.2,
   },
@@ -183,7 +183,7 @@ const MOCK_GROUPED_OFFERS_RESULT = {
         longitude: 2.342499,
         zoom: 16,
       },
-      isFavorite: false,
+      isFavorite: true,
       isPremium: true,
       rating: 1.6,
     },
@@ -254,7 +254,7 @@ const MOCK_GROUPED_OFFERS_RESULT = {
         longitude: 4.3376969999999995,
         zoom: 16,
       },
-      isFavorite: false,
+      isFavorite: true,
       isPremium: false,
       rating: 4.2,
     },
@@ -286,4 +286,59 @@ const MOCK_GROUPED_OFFERS_RESULT = {
   ],
 };
 
-export { CITY_LOCATIONS, GOODS, MOCK_OFFERS, MOCK_GROUPED_OFFERS_RESULT };
+const MOCK_FAVORITE_OFFERS = [
+  {
+    id: 'e274188c-5005-43b3-82e6-032177e7261c',
+    title: 'The Joshua Tree House',
+    type: 'hotel',
+    price: 145,
+    previewImage: 'https://16.design.htmlacademy.pro/static/hotel/1.jpg',
+    city: {
+      name: 'Paris',
+      location: {
+        latitude: 48.85661,
+        longitude: 2.351499,
+        zoom: 13,
+      },
+    },
+    location: {
+      latitude: 48.868610000000004,
+      longitude: 2.342499,
+      zoom: 16,
+    },
+    isFavorite: true,
+    isPremium: true,
+    rating: 1.6,
+  },
+  {
+    id: 'e66e4bc4-e081-48d4-ad37-59e33879529e',
+    title: 'Beautiful & luxurious apartment at great location',
+    type: 'house',
+    price: 379,
+    previewImage: 'https://16.design.htmlacademy.pro/static/hotel/15.jpg',
+    city: {
+      name: 'Brussels',
+      location: {
+        latitude: 50.846557,
+        longitude: 4.351697,
+        zoom: 13,
+      },
+    },
+    location: {
+      latitude: 50.852557,
+      longitude: 4.3376969999999995,
+      zoom: 16,
+    },
+    isFavorite: true,
+    isPremium: false,
+    rating: 4.2,
+  },
+];
+
+export {
+  CITY_LOCATIONS,
+  GOODS,
+  MOCK_OFFERS,
+  MOCK_GROUPED_OFFERS_RESULT,
+  MOCK_FAVORITE_OFFERS,
+};
