@@ -10,7 +10,7 @@ import { isRatingValue } from './reviews-form.helper';
 import { fetchComments, sendCommentAction } from '../../store/api-actions';
 
 // Types.
-import type { RatingValue } from '../../types/general';
+import type { RoundedRatingValue } from '../../types/general';
 import type {
   ReviewHandleChange,
   ReviewHandleText,
@@ -22,7 +22,7 @@ import type { SelectedOffer } from '../../types/selected-offer';
 import { createHandleSubmit } from './reviews-form.handlers';
 
 const useReviewsForm = (selectedOffer: SelectedOffer | null) => {
-  const [userRating, setUserRating] = useState<RatingValue | null>(null);
+  const [userRating, setUserRating] = useState<RoundedRatingValue | null>(null);
   const [userReviewText, setUserReviewText] = useState<ReviewText>('');
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [isSubmitDisabled, setIsSubmitDisabled] = useState<boolean>(false);

@@ -1,11 +1,11 @@
 import type { ChangeEventHandler, FormEventHandler } from 'react';
-import type { RatingValue } from './general';
+import type { RoundedRatingValue } from './general';
 
 type ReviewHandleChange = ChangeEventHandler<HTMLInputElement>;
 type ReviewSubmit = FormEventHandler<HTMLFormElement>;
 type ReviewHandleText = ChangeEventHandler<HTMLTextAreaElement>;
 type ReviewText = string;
-type SubmitReviewType = (rating: RatingValue) => Promise<void>;
+type SubmitReviewType = (rating: RoundedRatingValue) => Promise<void>;
 
 export type {
   ReviewHandleChange,

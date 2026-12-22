@@ -1,5 +1,5 @@
 import type { AuthenticationStatus } from '../const';
-import type { RatingValue } from './general';
+import type { RoundedRatingValue } from './general';
 import type { ErrorMessage } from './state';
 
 type UserData = {
@@ -18,7 +18,7 @@ type UserComment = {
   date: string;
   user: UserData;
   comment: string;
-  rating: RatingValue;
+  rating: RoundedRatingValue;
 };
 
 type CommentForSending = Pick<UserComment, 'comment' | 'rating' | 'id'>;

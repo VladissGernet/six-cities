@@ -1,10 +1,4 @@
-import { datatype, lorem, helpers, image, name, date } from 'faker';
-
-import type { Offer, CityName, OfferType, Offers } from '../types/offers';
-import { CITY_NAMES, OFFER_TYPES } from '../const';
-import type { Comments, UserComment } from '../types/user-data';
-import type { SelectedOffer } from '../types/selected-offer';
-import type { RatingValue } from '../types/general';
+import type { Offers } from '../types/offers';
 
 const CITY_LOCATIONS = {
   Paris: {
@@ -50,92 +44,246 @@ const GOODS = [
   'Wi-Fi',
 ];
 
-const makeFakeCity = (): CityName => helpers.randomize([...CITY_NAMES]);
-
-const makeFakeOffer = (): Offer => {
-  const cityName = makeFakeCity();
-  const cityLocation = CITY_LOCATIONS[cityName];
-  const offerType: OfferType = helpers.randomize([...OFFER_TYPES]);
-  const rating = datatype.number({ min: 1, max: 5 }) as RatingValue;
-
-  return {
-    id: datatype.uuid(),
-    title: lorem.sentence(),
-    type: offerType,
-    price: datatype.number({ min: 50, max: 1000 }),
+const MOCK_OFFERS: Offers = [
+  {
+    id: 'e274188c-5005-43b3-82e6-032177e7261c',
+    title: 'The Joshua Tree House',
+    type: 'hotel',
+    price: 145,
+    previewImage: 'https://16.design.htmlacademy.pro/static/hotel/1.jpg',
     city: {
-      name: cityName,
-      location: cityLocation,
+      name: 'Paris',
+      location: {
+        latitude: 48.85661,
+        longitude: 2.351499,
+        zoom: 13,
+      },
     },
-    location: cityLocation,
-    isFavorite: datatype.boolean(),
-    isPremium: datatype.boolean(),
-    rating: rating,
-    previewImage: image.imageUrl(),
-  };
-};
-
-const makeFakeOffers = (count: number): Offers =>
-  Array.from({ length: count }, () => makeFakeOffer());
-
-const makeFakeSelectedOffer = (): SelectedOffer => {
-  const cityName = makeFakeCity();
-  const cityLocation = CITY_LOCATIONS[cityName];
-  const offerType: OfferType = helpers.randomize([...OFFER_TYPES]);
-  const rating = datatype.number({ min: 1, max: 5 }) as RatingValue;
-
-  return {
-    id: datatype.uuid(),
-    title: lorem.sentence(),
-    type: offerType,
-    price: datatype.number({ min: 50, max: 1000 }),
+    location: {
+      latitude: 48.868610000000004,
+      longitude: 2.342499,
+      zoom: 16,
+    },
+    isFavorite: false,
+    isPremium: true,
+    rating: 1.6,
+  },
+  {
+    id: '9e50e35f-1bb1-4c3a-857b-ec1589f7dd41',
+    title: 'Waterfront with extraordinary view',
+    type: 'house',
+    price: 804,
+    previewImage: 'https://16.design.htmlacademy.pro/static/hotel/18.jpg',
     city: {
-      name: cityName,
-      location: cityLocation,
+      name: 'Paris',
+      location: {
+        latitude: 48.85661,
+        longitude: 2.351499,
+        zoom: 13,
+      },
     },
-    location: cityLocation,
-    isFavorite: datatype.boolean(),
-    isPremium: datatype.boolean(),
-    rating: rating,
-    description: lorem.sentences(3),
-    bedrooms: datatype.number({ min: 1, max: 5 }),
-    goods: helpers.shuffle([...GOODS]).slice(0, 4),
-    host: {
-      name: name.findName(),
-      avatarUrl: image.avatar(),
-      isPro: datatype.boolean(),
+    location: {
+      latitude: 48.85761,
+      longitude: 2.358499,
+      zoom: 16,
     },
-    images: Array(5)
-      .fill(null)
-      .map(() => image.imageUrl()),
-    maxAdults: datatype.number({ min: 1, max: 10 }),
-  };
+    isFavorite: false,
+    isPremium: false,
+    rating: 2.6,
+  },
+  {
+    id: 'd1684aa2-6039-4bdf-8da2-b4359a350ec0',
+    title: 'Canal View',
+    type: 'apartment',
+    price: 308,
+    previewImage: 'https://16.design.htmlacademy.pro/static/hotel/8.jpg',
+    city: {
+      name: 'Brussels',
+      location: {
+        latitude: 50.846557,
+        longitude: 4.351697,
+        zoom: 13,
+      },
+    },
+    location: {
+      latitude: 50.854557,
+      longitude: 4.364697,
+      zoom: 16,
+    },
+    isFavorite: false,
+    isPremium: false,
+    rating: 4.2,
+  },
+  {
+    id: 'e66e4bc4-e081-48d4-ad37-59e33879529e',
+    title: 'Beautiful & luxurious apartment at great location',
+    type: 'house',
+    price: 379,
+    previewImage: 'https://16.design.htmlacademy.pro/static/hotel/15.jpg',
+    city: {
+      name: 'Brussels',
+      location: {
+        latitude: 50.846557,
+        longitude: 4.351697,
+        zoom: 13,
+      },
+    },
+    location: {
+      latitude: 50.852557,
+      longitude: 4.3376969999999995,
+      zoom: 16,
+    },
+    isFavorite: false,
+    isPremium: false,
+    rating: 4.2,
+  },
+  {
+    id: '5e14be99-ce36-43d0-9ea9-d16ee18fcd26',
+    title: 'Penthouse, 4-5 rooms + 5 balconies',
+    type: 'house',
+    price: 558,
+    previewImage: 'https://16.design.htmlacademy.pro/static/hotel/19.jpg',
+    city: {
+      name: 'Hamburg',
+      location: {
+        latitude: 53.550341,
+        longitude: 10.000654,
+        zoom: 13,
+      },
+    },
+    location: {
+      latitude: 53.574341000000004,
+      longitude: 10.022654000000001,
+      zoom: 16,
+    },
+    isFavorite: false,
+    isPremium: true,
+    rating: 3.6,
+  },
+];
+
+const MOCK_GROUPED_OFFERS_RESULT = {
+  Paris: [
+    {
+      id: 'e274188c-5005-43b3-82e6-032177e7261c',
+      title: 'The Joshua Tree House',
+      type: 'hotel',
+      price: 145,
+      previewImage: 'https://16.design.htmlacademy.pro/static/hotel/1.jpg',
+      city: {
+        name: 'Paris',
+        location: {
+          latitude: 48.85661,
+          longitude: 2.351499,
+          zoom: 13,
+        },
+      },
+      location: {
+        latitude: 48.868610000000004,
+        longitude: 2.342499,
+        zoom: 16,
+      },
+      isFavorite: false,
+      isPremium: true,
+      rating: 1.6,
+    },
+    {
+      id: '9e50e35f-1bb1-4c3a-857b-ec1589f7dd41',
+      title: 'Waterfront with extraordinary view',
+      type: 'house',
+      price: 804,
+      previewImage: 'https://16.design.htmlacademy.pro/static/hotel/18.jpg',
+      city: {
+        name: 'Paris',
+        location: {
+          latitude: 48.85661,
+          longitude: 2.351499,
+          zoom: 13,
+        },
+      },
+      location: {
+        latitude: 48.85761,
+        longitude: 2.358499,
+        zoom: 16,
+      },
+      isFavorite: false,
+      isPremium: false,
+      rating: 2.6,
+    },
+  ],
+  Brussels: [
+    {
+      id: 'd1684aa2-6039-4bdf-8da2-b4359a350ec0',
+      title: 'Canal View',
+      type: 'apartment',
+      price: 308,
+      previewImage: 'https://16.design.htmlacademy.pro/static/hotel/8.jpg',
+      city: {
+        name: 'Brussels',
+        location: {
+          latitude: 50.846557,
+          longitude: 4.351697,
+          zoom: 13,
+        },
+      },
+      location: {
+        latitude: 50.854557,
+        longitude: 4.364697,
+        zoom: 16,
+      },
+      isFavorite: false,
+      isPremium: false,
+      rating: 4.2,
+    },
+    {
+      id: 'e66e4bc4-e081-48d4-ad37-59e33879529e',
+      title: 'Beautiful & luxurious apartment at great location',
+      type: 'house',
+      price: 379,
+      previewImage: 'https://16.design.htmlacademy.pro/static/hotel/15.jpg',
+      city: {
+        name: 'Brussels',
+        location: {
+          latitude: 50.846557,
+          longitude: 4.351697,
+          zoom: 13,
+        },
+      },
+      location: {
+        latitude: 50.852557,
+        longitude: 4.3376969999999995,
+        zoom: 16,
+      },
+      isFavorite: false,
+      isPremium: false,
+      rating: 4.2,
+    },
+  ],
+  Hamburg: [
+    {
+      id: '5e14be99-ce36-43d0-9ea9-d16ee18fcd26',
+      title: 'Penthouse, 4-5 rooms + 5 balconies',
+      type: 'house',
+      price: 558,
+      previewImage: 'https://16.design.htmlacademy.pro/static/hotel/19.jpg',
+      city: {
+        name: 'Hamburg',
+        location: {
+          latitude: 53.550341,
+          longitude: 10.000654,
+          zoom: 13,
+        },
+      },
+      location: {
+        latitude: 53.574341000000004,
+        longitude: 10.022654000000001,
+        zoom: 16,
+      },
+      isFavorite: false,
+      isPremium: true,
+      rating: 3.6,
+    },
+  ],
 };
 
-const makeFakeComment = (): UserComment => {
-  const rating = datatype.number({ min: 1, max: 5 }) as RatingValue;
-
-  return {
-    id: datatype.uuid(),
-    date: date.recent().toISOString(),
-    user: {
-      name: name.findName(),
-      avatarUrl: image.avatar(),
-      isPro: datatype.boolean(),
-    },
-    comment: lorem.sentences(3),
-    rating: rating,
-  };
-};
-
-const makeFakeComments = (count: number): Comments =>
-  Array.from({ length: count }, () => makeFakeComment());
-
-export {
-  makeFakeOffer,
-  makeFakeSelectedOffer,
-  makeFakeComment,
-  makeFakeOffers,
-  makeFakeComments,
-  makeFakeCity,
-};
+export { CITY_LOCATIONS, GOODS, MOCK_OFFERS, MOCK_GROUPED_OFFERS_RESULT };

@@ -6,13 +6,13 @@ import type {
   ReviewText,
   SubmitReviewType,
 } from '../../types/reviews';
-import type { RatingValue } from '../../types/general';
+import type { RoundedRatingValue } from '../../types/general';
 import type { Dispatch, SetStateAction } from 'react';
 
 type SetStateBooleanType = Dispatch<SetStateAction<boolean>>;
 
 type CreateHandleSubmitTypes = {
-  userRating: RatingValue | null;
+  userRating: RoundedRatingValue | null;
   userReviewText: ReviewText;
   setIsSubmitDisabled: SetStateBooleanType;
   submitReview: SubmitReviewType;

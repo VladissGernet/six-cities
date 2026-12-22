@@ -1,13 +1,13 @@
 import { RATING_VALUES } from '../../const';
-import type { RatingValue } from '../../types/general';
+import type { RoundedRatingValue } from '../../types/general';
 import type { ReviewText } from '../../types/reviews';
 
 type ReviewData = {
-  rating: RatingValue | null;
+  rating: RoundedRatingValue | null;
   text: ReviewText;
 };
 
-const isRatingValue = (value: number): value is RatingValue =>
+const isRatingValue = (value: number): value is RoundedRatingValue =>
   (RATING_VALUES as readonly number[]).includes(value);
 
 const MIN_TEXTAREA_CHARACTERS = 50;

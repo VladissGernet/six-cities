@@ -3,7 +3,7 @@ import ReviewsButtonWrapper from './reviews-button-wrapper';
 import ReviewsFormRating from './reviews-form-rating';
 
 // Types.
-import type { RatingValue } from '../../types/general';
+import type { RoundedRatingValue } from '../../types/general';
 import type {
   ReviewHandleChange,
   ReviewHandleText,
@@ -13,7 +13,7 @@ import type {
 
 type ReviewsContentTypes = {
   handleSubmit: ReviewSubmit;
-  userRating: RatingValue | null;
+  userRating: RoundedRatingValue | null;
   handleRatingChange: ReviewHandleChange;
   handleReviewText: ReviewHandleText;
   userReviewText: ReviewText;

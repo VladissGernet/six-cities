@@ -13,7 +13,7 @@ import {
 } from './offers.selectors';
 
 // Utils.
-import { makeFakeCity, makeFakeOffers } from '../../utils/mock';
+import { makeFakeCity, makeFakeOffers } from '../../utils/mock-creators';
 import { filterFavoriteOffers, groupOffers } from '../../utils/offers';
 
 import type { State } from '../../types/state';

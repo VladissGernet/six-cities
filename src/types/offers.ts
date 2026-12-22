@@ -1,12 +1,14 @@
 import type { LayerGroup, Map } from 'leaflet';
 import { CITY_NAMES, OFFER_TYPES } from '../const';
-import type { ActiveMapMarkerId, RatingValue } from './general';
+import type { ActiveMapMarkerId } from './general';
 import type { ErrorMessage } from './state';
 
 /**
  * Зависит от константы { OFFER_TYPES } from '../const';
  */
 type OfferType = (typeof OFFER_TYPES)[number];
+
+type RatingValue = number;
 
 type OfferLocation = {
   latitude: number;
@@ -93,4 +95,5 @@ export type {
   DispatchFavoriteData,
   FavoriteOffers,
   FavoriteOffer,
+  RatingValue,
 };

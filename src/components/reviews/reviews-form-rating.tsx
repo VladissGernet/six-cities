@@ -3,11 +3,11 @@ import { Fragment } from 'react';
 import { RATING_VALUES } from '../../const';
 
 // Types.
-import type { RatingValue } from '../../types/general';
+import type { RoundedRatingValue } from '../../types/general';
 import type { ReviewHandleChange } from '../../types/reviews';
 
 type ReviewsFormRatingTypes = {
-  userRating: RatingValue | null;
+  userRating: RoundedRatingValue | null;
   handleChange: ReviewHandleChange;
 };
 

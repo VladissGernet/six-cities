@@ -59,7 +59,7 @@ const CITY_NAMES = [
 ] as const;
 
 /**
- * Ещё создаёт тип { RatingValue } from "./types/general".
+ * Ещё создаёт тип { RoundedRatingValue } from "./types/general".
  */
 const RATING_VALUES = [1, 2, 3, 4, 5] as const;
 

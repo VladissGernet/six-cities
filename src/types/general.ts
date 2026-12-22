@@ -13,13 +13,13 @@ type PlacesSortingValueType =
 /**
  * Зависит от константы { RATING_VALUES } from '../const';
  */
-type RatingValue = (typeof RATING_VALUES)[number];
+type RoundedRatingValue = (typeof RATING_VALUES)[number];
 
 type ActiveMapMarkerId = null | string;
 
 export type {
   ImageSizes,
   PlacesSortingValueType,
-  RatingValue,
+  RoundedRatingValue,
   ActiveMapMarkerId,
 };
