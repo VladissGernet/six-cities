@@ -1,4 +1,4 @@
-import { datatype, lorem, helpers, image, name, date } from 'faker';
+import { datatype, lorem, helpers, image, name, date, internet } from 'faker';
 
 // Const.
 import { CITY_LOCATIONS, GOODS } from './mock';
@@ -6,7 +6,7 @@ import { CITY_NAMES, OFFER_TYPES } from '../const';
 
 // Types.
 import type { Offer, CityName, OfferType, Offers } from '../types/offers';
-import type { Comments, UserComment } from '../types/user-data';
+import type { Comments, ExtraUserData, UserComment } from '../types/user-data';
 import type { SelectedOffer } from '../types/selected-offer';
 import type { RoundedRatingValue } from '../types/general';
 
@@ -91,6 +91,14 @@ const makeFakeComment = (): UserComment => {
 const makeFakeComments = (count: number): Comments =>
   Array.from({ length: count }, () => makeFakeComment());
 
+const makeFakeUserAccountData = (): ExtraUserData => ({
+  name: name.findName(),
+  avatarUrl: image.avatar(),
+  isPro: datatype.boolean(),
+  email: internet.email(),
+  token: datatype.uuid(),
+});
+
 export {
   makeFakeOffer,
   makeFakeSelectedOffer,
@@ -98,4 +106,5 @@ export {
   makeFakeOffers,
   makeFakeComments,
   makeFakeCity,
+  makeFakeUserAccountData,
 };
