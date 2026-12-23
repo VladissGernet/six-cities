@@ -1,4 +1,5 @@
 import { RATING_VALUES, PlacesSortingValue } from '../const';
+import type { OfferId } from './offers';
 
 type ImageSizes = {
   imageSizes: {
@@ -15,7 +16,7 @@ type PlacesSortingValueType =
  */
 type RoundedRatingValue = (typeof RATING_VALUES)[number];
 
-type ActiveMapMarkerId = null | string;
+type ActiveMapMarkerId = null | OfferId;
 
 export type {
   ImageSizes,

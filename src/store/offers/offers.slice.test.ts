@@ -1,6 +1,7 @@
 import { CITY_NAMES, INITIAL_STATE_CITY } from '../../const';
-import { changeCity, offers } from './offers.slice';
-import type { OffersStateType } from '../../types/offers';
+import { changeCity, offers, setActiveMapMaker } from './offers.slice';
+
+import type { OfferId, OffersStateType } from '../../types/offers';
 
 describe('Offers slice', () => {
   const initialState: OffersStateType = {
@@ -32,10 +33,22 @@ describe('Offers slice', () => {
   });
 
   it('should change city with changeCity action', () => {
-    const expectedState = { ...initialState, city: CITY_NAMES[3] };
+    const testCityName = CITY_NAMES[3];
+    const expectedState = { ...initialState, city: testCityName };
+    const result = offers.reducer(initialState, changeCity(testCityName));
+    expect(result).toEqual(expectedState);
+  });
 
-    const result = offers.reducer(initialState, changeCity(CITY_NAMES[3]));
-
+  it('should change active map maker', () => {
+    const testMapMarkerId = '123';
+    const expectedState = {
+      ...initialState,
+      activeMapMarkerId: testMapMarkerId,
+    };
+    const result = offers.reducer(
+      initialState,
+      setActiveMapMaker(testMapMarkerId),
+    );
     expect(result).toEqual(expectedState);
   });
 
