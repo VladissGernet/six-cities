@@ -64,7 +64,7 @@ const MOCK_OFFERS: Offers = [
       longitude: 2.342499,
       zoom: 16,
     },
-    isFavorite: true,
+    isFavorite: false,
     isPremium: true,
     rating: 1.6,
   },

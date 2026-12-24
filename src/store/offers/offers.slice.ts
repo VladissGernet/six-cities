@@ -47,6 +47,8 @@ const offers = createSlice({
       { payload: offerId }: PayloadAction<OfferId>,
     ) => {
       const offer = state.offers.find(({ id }) => id === offerId) as Offer;
+      // TODO.
+      // В groupedOffers состоянине isFavorite не меняется.
       offer.isFavorite = true;
       state.favoriteOffers.push(offer as FavoriteOffer);
     },

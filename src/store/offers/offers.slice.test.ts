@@ -1,7 +1,14 @@
 import { CITY_NAMES, INITIAL_STATE_CITY } from '../../const';
-import { changeCity, offers, setActiveMapMaker } from './offers.slice';
+import {
+  changeCity,
+  increaseFavorites,
+  offers,
+  setActiveMapMaker,
+} from './offers.slice';
 
-import type { OfferId, OffersStateType } from '../../types/offers';
+import type { OffersStateType } from '../../types/offers';
+import { MOCK_OFFERS } from '../../utils/mock';
+import { groupOffers } from '../../utils/offers';
 
 describe('Offers slice', () => {
   const initialState: OffersStateType = {
@@ -49,6 +56,33 @@ describe('Offers slice', () => {
       initialState,
       setActiveMapMaker(testMapMarkerId),
     );
+    expect(result).toEqual(expectedState);
+  });
+
+  it('should increase favorites', () => {
+    const someMockOffers = [MOCK_OFFERS[0], MOCK_OFFERS[1], MOCK_OFFERS[2]];
+    const expectedFavoriteOffer = { ...someMockOffers[0], isFavorite: true };
+    const favoriteOfferId = expectedFavoriteOffer.id;
+
+    const testState = {
+      ...initialState,
+      offers: someMockOffers,
+      groupedOffers: groupOffers(someMockOffers),
+    };
+
+    // TODO, дописать тест с учетом поправки groupedOffers.
+
+    const expectedState = {
+      ...testState,
+      offers: [expectedFavoriteOffer, MOCK_OFFERS[1], MOCK_OFFERS[2]],
+      favoriteOffers: [expectedFavoriteOffer],
+    };
+
+    const result = offers.reducer(
+      testState,
+      increaseFavorites(favoriteOfferId),
+    );
+
     expect(result).toEqual(expectedState);
   });
 
