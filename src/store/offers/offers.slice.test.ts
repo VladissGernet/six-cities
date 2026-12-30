@@ -70,8 +70,6 @@ describe('Offers slice', () => {
       groupedOffers: groupOffers(someMockOffers),
     };
 
-    // TODO, дописать тест с учетом поправки groupedOffers.
-
     const expectedState = {
       ...testState,
       offers: [expectedFavoriteOffer, MOCK_OFFERS[1], MOCK_OFFERS[2]],
