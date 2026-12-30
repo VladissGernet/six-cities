@@ -49,14 +49,18 @@ const offers = createSlice({
       const offer = state.offers.find(({ id }) => id === offerId) as Offer;
       offer.isFavorite = true;
       state.favoriteOffers.push(offer as FavoriteOffer);
+      state.groupedOffers = groupOffers(state.offers);
     },
     decreaseFavorites: (
       state,
       { payload: offerId }: PayloadAction<OfferId>,
     ) => {
+      const offer = state.offers.find(({ id }) => id === offerId) as Offer;
+      offer.isFavorite = false;
       state.favoriteOffers = state.favoriteOffers.filter(
         ({ id }) => id !== offerId,
       );
+      state.groupedOffers = groupOffers(state.offers);
     },
   },
   extraReducers(builder) {

@@ -1,12 +1,13 @@
 import { CITY_NAMES, INITIAL_STATE_CITY } from '../../const';
 import {
   changeCity,
+  decreaseFavorites,
   increaseFavorites,
   offers,
   setActiveMapMaker,
 } from './offers.slice';
 
-import type { OffersStateType } from '../../types/offers';
+import type { FavoriteOffer, OffersStateType } from '../../types/offers';
 import { MOCK_OFFERS } from '../../utils/mock';
 import { groupOffers } from '../../utils/offers';
 
@@ -60,9 +61,18 @@ describe('Offers slice', () => {
   });
 
   it('should increase favorites', () => {
-    const someMockOffers = [MOCK_OFFERS[0], MOCK_OFFERS[1], MOCK_OFFERS[2]];
-    const expectedFavoriteOffer = { ...someMockOffers[0], isFavorite: true };
-    const favoriteOfferId = expectedFavoriteOffer.id;
+    const selectedToTestOffer = MOCK_OFFERS[0];
+    const someMockOffers = [
+      selectedToTestOffer,
+      MOCK_OFFERS[1],
+      MOCK_OFFERS[2],
+    ];
+    const expectedFavoriteOffer = { ...selectedToTestOffer, isFavorite: true };
+    const expectedOffers = [
+      expectedFavoriteOffer,
+      MOCK_OFFERS[1],
+      MOCK_OFFERS[2],
+    ];
 
     const testState = {
       ...initialState,
@@ -72,13 +82,53 @@ describe('Offers slice', () => {
 
     const expectedState = {
       ...testState,
-      offers: [expectedFavoriteOffer, MOCK_OFFERS[1], MOCK_OFFERS[2]],
+      offers: expectedOffers,
+      groupedOffers: groupOffers(expectedOffers),
       favoriteOffers: [expectedFavoriteOffer],
     };
 
     const result = offers.reducer(
       testState,
-      increaseFavorites(favoriteOfferId),
+      increaseFavorites(selectedToTestOffer.id),
+    );
+
+    expect(result).toEqual(expectedState);
+  });
+  it('should decrease favorites', () => {
+    const selectedToTestOffer = MOCK_OFFERS[0];
+    const selectedOfferAsFavorite = {
+      ...selectedToTestOffer,
+      isFavorite: true,
+    } as FavoriteOffer;
+
+    const someMockOffers = [
+      selectedOfferAsFavorite,
+      MOCK_OFFERS[1],
+      MOCK_OFFERS[2],
+    ];
+    const expectedMockOffers = [
+      selectedToTestOffer,
+      MOCK_OFFERS[1],
+      MOCK_OFFERS[2],
+    ];
+
+    const testState = {
+      ...initialState,
+      offers: someMockOffers,
+      groupedOffers: groupOffers(someMockOffers),
+      favoriteOffers: [selectedOfferAsFavorite],
+    };
+
+    const expectedState = {
+      ...initialState,
+      offers: expectedMockOffers,
+      groupedOffers: groupOffers(expectedMockOffers),
+      favoriteOffers: [],
+    };
+
+    const result = offers.reducer(
+      testState,
+      decreaseFavorites(selectedToTestOffer.id),
     );
 
     expect(result).toEqual(expectedState);
