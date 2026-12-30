@@ -44,6 +44,57 @@ const GOODS = [
   'Wi-Fi',
 ];
 
+const MOCK_SELECTED_OFFER = {
+  id: '47821abc-89de-4dda-9bd6-1734a7c18957',
+  title: 'Perfectly located Castro',
+  description:
+    'Relax, rejuvenate and unplug in this ultimate rustic getaway experience in the country. In our beautiful screened Pondhouse, you can gaze at the stars and listen to the sounds of nature from your cozy warm bed.',
+  type: 'apartment',
+  price: 114,
+  images: [
+    'https://16.design.htmlacademy.pro/static/hotel/2.jpg',
+    'https://16.design.htmlacademy.pro/static/hotel/1.jpg',
+    'https://16.design.htmlacademy.pro/static/hotel/20.jpg',
+    'https://16.design.htmlacademy.pro/static/hotel/3.jpg',
+    'https://16.design.htmlacademy.pro/static/hotel/7.jpg',
+    'https://16.design.htmlacademy.pro/static/hotel/6.jpg',
+  ],
+  city: {
+    name: 'Paris',
+    location: {
+      latitude: 48.85661,
+      longitude: 2.351499,
+      zoom: 13,
+    },
+  },
+  location: {
+    latitude: 48.858610000000006,
+    longitude: 2.330499,
+    zoom: 16,
+  },
+  goods: [
+    'Washing machine',
+    'Fridge',
+    'Towels',
+    'Washer',
+    'Coffee machine',
+    'Laptop friendly workspace',
+    'Baby seat',
+    'Air conditioning',
+  ],
+  host: {
+    isPro: true,
+    name: 'Angelina',
+    avatarUrl:
+      'https://16.design.htmlacademy.pro/static/host/avatar-angelina.jpg',
+  },
+  isPremium: false,
+  isFavorite: false,
+  rating: 4.4,
+  bedrooms: 3,
+  maxAdults: 3,
+};
+
 const MOCK_OFFERS: Offers = [
   {
     id: 'e274188c-5005-43b3-82e6-032177e7261c',
@@ -318,4 +369,5 @@ export {
   MOCK_OFFERS,
   MOCK_GROUPED_OFFERS_RESULT,
   MOCK_FAVORITE_OFFERS,
+  MOCK_SELECTED_OFFER,
 };

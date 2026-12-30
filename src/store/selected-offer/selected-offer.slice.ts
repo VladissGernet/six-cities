@@ -32,7 +32,6 @@ const selectedOffer = createSlice({
           if (state.selectedOfferRequestId !== meta.requestId) {
             return;
           }
-
           state.selectedOfferRequestId = null;
           state.isSelectedOfferLoading = false;
           state.selectedOffer = payload;
