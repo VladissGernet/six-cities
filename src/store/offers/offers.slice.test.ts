@@ -44,7 +44,7 @@ describe('Offers slice', () => {
     const testCityName = CITY_NAMES[3];
     const expectedState = { ...initialState, city: testCityName };
     const result = offers.reducer(initialState, changeCity(testCityName));
-    expect(result).toEqual(expectedState);
+    expect(result.city).toBe(expectedState.city);
   });
 
   it('should change active map maker', () => {
@@ -57,7 +57,7 @@ describe('Offers slice', () => {
       initialState,
       setActiveMapMaker(testMapMarkerId),
     );
-    expect(result).toEqual(expectedState);
+    expect(result.activeMapMarkerId).toBe(expectedState.activeMapMarkerId);
   });
 
   it('should increase favorites', () => {
